@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AURUM Health Services - Compliance packages for Kerala dental clinics">
+    <title>Services | AURUM Health</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&family=Italiana&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-dark: #0a1828;
+            --color-navy: #1e3a5f;
+            --color-gold: #c9a961;
+            --color-gold-light: #e8d7af;
+            --color-cream: #faf8f3;
+            --color-white: #ffffff;
+            --color-gray: #6b7280;
+            
+            --font-display: 'Italiana', serif;
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-body: 'Outfit', sans-serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            color: var(--color-dark);
+            background: var(--color-white);
+            line-height: 1.7;
+        }
+        
+        /* Navigation (same as main) */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 5%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(201, 169, 97, 0.1);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--color-dark);
+            text-decoration: none;
+            letter-spacing: 0.05em;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--color-dark);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--color-gold);
+        }
+        
+        /* Page Header */
+        .page-header {
+            padding: 12rem 5% 6rem;
+            background: linear-gradient(135deg, var(--color-cream) 0%, var(--color-white) 100%);
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 700;
+            color: var(--color-dark);
+            margin-bottom: 1.5rem;
+        }
+        
+        .page-header p {
+            font-size: 1.3rem;
+            color: var(--color-navy);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Services Grid */
+        .services-section {
+            padding: 6rem 5%;
+            background: var(--color-white);
+        }
+        
+        .services-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 3rem;
+        }
+        
+        .service-card {
+            background: var(--color-white);
+            border: 2px solid var(--color-cream);
+            padding: 3rem;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--color-gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+        
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .service-card:hover {
+            border-color: var(--color-gold);
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-card.featured {
+            background: linear-gradient(135deg, var(--color-gold-light) 0%, var(--color-cream) 100%);
+            border-color: var(--color-gold);
+        }
+        
+        .featured-badge {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            background: var(--color-gold);
+            color: var(--color-dark);
+            padding: 0.5rem 1.5rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            display: block;
+        }
+        
+        .service-card h3 {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .service-subtitle {
+            font-style: italic;
+            color: var(--color-navy);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .service-features {
+            list-style: none;
+            margin: 2rem 0;
+            padding: 2rem 0;
+            border-top: 1px solid rgba(201, 169, 97, 0.2);
+            border-bottom: 1px solid rgba(201, 169, 97, 0.2);
+        }
+        
+        .service-features li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--color-navy);
+        }
+        
+        .service-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--color-gold);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .service-meta {
+            display: flex;
+            justify-content: space-between;
+            margin: 2rem 0;
+        }
+        
+        .meta-item {
+            text-align: center;
+        }
+        
+        .meta-label {
+            font-size: 0.8rem;
+            color: var(--color-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .meta-value {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-dark);
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 1.2rem;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            background: var(--color-dark);
+            color: var(--color-white);
+            border: 2px solid var(--color-dark);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: var(--color-gold);
+            border-color: var(--color-gold);
+            transform: translateY(-2px);
+        }
+        
+        /* Comparison Section */
+        .comparison-section {
+            padding: 6rem 5%;
+            background: var(--color-dark);
+            color: var(--color-white);
+        }
+        
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+        
+        .section-header h2 {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .comparison-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+        
+        .comparison-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .comparison-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--color-gold);
+            transform: translateY(-5px);
+        }
+        
+        .comparison-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--color-gold);
+            margin-bottom: 2rem;
+        }
+        
+        .comparison-item {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .comparison-item:last-child {
+            border-bottom: none;
+        }
+        
+        .comparison-label {
+            font-size: 0.9rem;
+            color: var(--color-gold);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        
+        .comparison-value {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        /* CTA */
+        .cta-section {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, var(--color-gold-light) 0%, var(--color-cream) 100%);
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+        
+        .cta-section p {
+            font-size: 1.3rem;
+            color: var(--color-navy);
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        @media (max-width: 968px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index-premium.html" class="logo">AURUM</a>
+            <ul class="nav-links">
+                <li><a href="index-premium.html">Home</a></li>
+                <li><a href="services-premium.html">Services</a></li>
+                <li><a href="contact-premium.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Choose Your Readiness Level</h1>
+        <p>From baseline compliance to comprehensive upgrades and ongoing maintenance—we've got you covered.</p>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="services-section">
+        <div class="services-grid">
+            <!-- Package 1 -->
+            <div class="service-card">
+                <span class="service-icon">📋</span>
+                <h3>Compliance Core Kit</h3>
+                <p class="service-subtitle">For clinics that need baseline audit readiness, fast.</p>
+                
+                <ul class="service-features">
+                    <li>Gap audit with photo evidence</li>
+                    <li>Mandatory bilingual signage</li>
+                    <li>Rate card compliance</li>
+                    <li>Patient brochure (print + PDF)</li>
+                    <li>Grievance desk setup</li>
+                    <li>Emergency readiness placement</li>
+                    <li>Infection control + BMW baseline</li>
+                    <li>Compliance evidence pack</li>
+                </ul>
+                
+                <div class="service-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Timeline</span>
+                        <span class="meta-value">15 Days</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Pricing</span>
+                        <span class="meta-value">Fixed</span>
+                    </div>
+                </div>
+                
+                <a href="contact-premium.html" class="btn">Get Started</a>
+            </div>
+
+            <!-- Package 2 - Featured -->
+            <div class="service-card featured">
+                <span class="featured-badge">Most Popular</span>
+                <span class="service-icon">🏗️</span>
+                <h3>Infrastructure Rectification</h3>
+                <p class="service-subtitle">For clinics that need layout, equipment, or workflow fixes.</p>
+                
+                <ul class="service-features">
+                    <li>Everything in Core Kit, plus:</li>
+                    <li>Layout optimization & zoning</li>
+                    <li>Sterilization area redesign</li>
+                    <li>Storage & BMW flow improvements</li>
+                    <li>Electrical & plumbing upgrades</li>
+                    <li>Compliance wall creation</li>
+                    <li>Safety improvements</li>
+                    <li>Professional installation</li>
+                    <li>Equipment procurement support</li>
+                </ul>
+                
+                <div class="service-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Timeline</span>
+                        <span class="meta-value">30 Days</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Pricing</span>
+                        <span class="meta-value">Custom</span>
+                    </div>
+                </div>
+                
+                <a href="contact-premium.html" class="btn">Schedule Audit</a>
+            </div>
+
+            <!-- Package 3 -->
+            <div class="service-card">
+                <span class="service-icon">🔄</span>
+                <h3>Compliance AMC</h3>
+                <p class="service-subtitle">For clinics that want to stay audit-ready, year-round.</p>
+                
+                <ul class="service-features">
+                    <li>Quarterly compliance refresh audits</li>
+                    <li>Rate card & brochure updates</li>
+                    <li>Emergency drug expiry monitoring</li>
+                    <li>Staff refresher training</li>
+                    <li>Documentation audit & gap closure</li>
+                    <li>Grievance SLA review</li>
+                    <li>BMW vendor coordination</li>
+                    <li>Regulatory update alerts</li>
+                </ul>
+                
+                <div class="service-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Contract</span>
+                        <span class="meta-value">Annual</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Touchpoints</span>
+                        <span class="meta-value">Quarterly</span>
+                    </div>
+                </div>
+                
+                <a href="contact-premium.html" class="btn">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="comparison-section">
+        <div class="section-header">
+            <h2>Why Choose AURUM</h2>
+            <p>We're not consultants who send PDFs. We're execution partners who deliver proof.</p>
+        </div>
+        
+        <div class="comparison-grid">
+            <div class="comparison-card">
+                <h3>DIY Approach</h3>
+                <div class="comparison-item">
+                    <div class="comparison-label">Vendor Coordination</div>
+                    <div class="comparison-value">You juggle 5+ vendors yourself</div>
+                </div>
+                <div class="comparison-item">
+                    <div class="comparison-label">Timeline</div>
+                    <div class="comparison-value">Projects drag for months</div>
+                </div>
+                <div class="comparison-item">
+                    <div class="comparison-label">Audit Proof</div>
+                    <div class="comparison-value">You hope your work holds up</div>
+                </div>
+                <div class="comparison-item">
+                    <div class="comparison-label">Clinical Context</div>
+                    <div class="comparison-value">Vendors don't understand workflows</div>
+                </div>
+            </div>
+
+            <div class="comparison-card">
+                <h3>Generic Consultant</h3>
+                <div class="comparison-item">
+                    <div class="comparison-label">Vendor Coordination</div>
+                    <div class="comparison-value">They send you vendor lists</div>
+                </div>
+                <div class="comparison-item">
+                    <div class="comparison-label">Timeline</div>
+                    <div class="comparison-value">Advice comes fast, execution doesn't</div>
+                </div>
+                <div class="comparison-item">
+                    <div class="comparison-label">Audit Proof</div>
+                    <div class="comparison-value">They give checklists, not evidence</div>
+                </div>
+                <div class="comparison-item">
+                    <div class="comparison-label">Clinical Context</div>
+                    <div class="comparison-value">Haven't worked in clinics</div>
+                </div>
+            </div>
+
+            <div class="comparison-card">
+                <h3>AURUM Health</h3>
+                <div class="comparison-item">
+                    <div class="comparison-label">Vendor Coordination</div>
+                    <div class="comparison-value">We execute everything</div>
+                </div>
+                <div class="comparison-item">
+                    <div class="comparison-label">Timeline</div>
+                    <div class="comparison-value">30-day delivery guarantee</div>
+                </div>
+                <div class="comparison-item">
+                    <div class="comparison-label">Audit Proof</div>
+                    <div class="comparison-value">Indexed evidence packs</div>
+                </div>
+                <div class="comparison-item">
+                    <div class="comparison-label">Clinical Context</div>
+                    <div class="comparison-value">Dr. Athira knows your pain</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <h2>Ready to Choose Your Package?</h2>
+        <p>Book a free consultation to discuss which service fits your clinic's needs.</p>
+        <a href="contact-premium.html" style="display: inline-block; padding: 1.2rem 3rem; font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; text-decoration: none; text-transform: uppercase; letter-spacing: 0.1em; background: var(--color-dark); color: var(--color-white); border: 2px solid var(--color-dark); transition: all 0.3s ease;">Get Your Free Gap Audit</a>
+    </section>
+</body>
+</html>
